@@ -18,16 +18,22 @@ class Player:
         self.magic = 0
         self.luck = 0
         self.charm = 0
+        self.healing = 0
 
         self.generate_stats()
 
     def generate_stats(self):
-        self.strength = random.randint(5, 20)
-        print('Strength: ' )
+        self.strength = random.randint(1, 20)
+        """print('Strength: ' f'{self.strength}')"""
         self.intelligence = random.randint(5, 20)
-        self.magic = random.randint(5, 20)
-        self.luck = random.randint(5, 20)
-        self.charm = random.randint(5, 20)
+        self.magic = random.randint(1, 20)
+        self.luck = random.randint(1, 20)
+        if {self.name} == 'Axel':
+            {self.luck} == 20
+        elif {self.name} == 'Kyren':
+            {self.luck} == 1
+        self.charm = random.randint(1, 20)
+        self.healing = random.randint(1, 20)
 
     def take_damage(self, damage: int):
         self.health -= damage
