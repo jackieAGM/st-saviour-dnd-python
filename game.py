@@ -26,14 +26,10 @@ if __name__ == '__main__':
     input('Press Enter to accept your fate.')
     roles = ['Healer', 'Mage', 'Slayer', 'Solbearer', 'Shield', 'Archer']
     fate = random.randint(0, 5)
-
     if name == 'Axel':
-        role = roles[0]
-    elif name == 'Kyren':
-        role = roles[2]
+        role = roles[5]
     else:
         role = roles[fate]
-
     print_dramatic_text('Fate has spoken, your role is ' + role + '.')
     print_dramatic_text('What are you?')
     species = input('Species: ')
@@ -43,13 +39,21 @@ if __name__ == '__main__':
     print_dramatic_text('"' + name + ', let\'s see what you have been blessed with..."')
 
     input('Press Enter for your strength stat.')
-    
+    roll = random.randint(1, 20)
+    draw_d20(roll)
+    strength = roll
+    if role == 'Slayer':
+        strength == 20
+    elif role == 'Archer':
+        strength == 19
 
     print('*******************')
     print(name)
     print(species)
     print(role)
-    print()
+    print('Strength: ')
+    print(strength)
+    # works but if there is a way to print it next to each other do so
     # create a new player!
     player_one = Player(name, role, species)
 
@@ -70,7 +74,10 @@ if __name__ == '__main__':
     # three trial runs
     # Three encounters
     # roll die to get stats, roll die to determine attack
-    
+    # stats determine how you can fight
+    # luck based on how much damage you do based on your stats
+    # if you have 18-20 in luck you automatically get another dice role to help
+    # in the final battle in the finishing blow you get a chance to roll two die, the higher role gets taken to determine if you win or not
 
     input('Press Enter to roll a d6.')
     roll = random.randint(1, 6)

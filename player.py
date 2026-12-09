@@ -11,7 +11,8 @@ class Player:
         self.role = role
         self.health = 100
         self.edurance  = 30.0
-        # add condition
+        if {self.role} == 'Shield':
+            self.endurance == 50.0
         self.is_alive =  True
 
         # player stats
@@ -20,21 +21,31 @@ class Player:
         self.luck = 0
         self.charm = 0
         self.healing = 0
-
         self.generate_stats()
 
     def generate_stats(self):
         self.strength = random.randint(1, 20)
+        if {self.role} == 'Slayer':
+            self.strength == 20
+        elif {self.role} == 'Archer':
+            self.strength == 19
         """print('Strength: ' f'{self.strength}')"""
-        self.intelligence = random.randint(5, 20)
+        self.intelligence = random.randint(1, 20)
         self.magic = random.randint(1, 20)
+        if {self.role} == 'Mage':
+            self.magic == 20
         self.luck = random.randint(1, 20)
-        if {self.name} == 'Axel':
+        if {self.role} == 'Solbearer':
             {self.luck} == 20
-        elif {self.name} == 'Kyren':
+        elif {self.species} == 'Human':
             {self.luck} == 1
         self.charm = random.randint(1, 20)
+        if{self.species} == 'Fox':
+            {self.charm} == 20
         self.healing = random.randint(1, 20)
+        if {self.role} == 'Healer':
+            self.healing == 20
+    # additional 4-sided die roll to add to a stat lower than or equal to 15
 
     def take_damage(self, damage: int):
         self.health -= damage
