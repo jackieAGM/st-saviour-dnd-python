@@ -10,7 +10,8 @@ class Player:
         self.species = species
         self.role = role
         self.health = 100
-        self.armor  = 10.0
+        self.edurance  = 30.0
+        # add condition
         self.is_alive =  True
 
         # player stats
