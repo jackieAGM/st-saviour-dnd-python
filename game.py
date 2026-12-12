@@ -87,7 +87,7 @@ if __name__ == '__main__':
     print_dramatic_text('You find yourself feeling drowsy and falling into a sweet slumber.')
     print(' ')
     print('Welcome to USpace!')
-    print('Make sure to keep your stats in mind!')
+    print('Some things will happen randomly, and they will happen because of your stats. \nGood luck!')
     print(' ')
     print_dramatic_text('You wake up in what seems like a nurse\'s office. Someone around your age stands off to the side, looking out the window.')
     print('Do you wish to speak to them?')
@@ -109,20 +109,20 @@ if __name__ == '__main__':
     print_dramatic_text('The person finally turns toward you. She excitedly walks over to you.')
     print_dramatic_text('"Hello! My name is Aurora, nice to meet you! \nYou must be the newbie! ' + name + ', right? \nYou simply nod. \n"Great!! Welcome aboard!')
     print_dramatic_text('Let\'s go, I\'ll tour you around!')
-    print_dramatic_text('After a grand tour of the place, which oddly enough remsembled a school, Aurora stops in front of a ceiling to floor window.')
-    print_dramatic_text('After some time, she turns to you. "Now, you didn\'t hear this from me, but there is no out to this place. Once you come here, you\'re here for good.')
-    print_dramatic_text('She let\'s that settle. "Let me show you to your dorm."')
-    print_dramatic_text('You reach your new room.')
-    print_dramatic_text('As she is about to leave, you suddenly think of something. Maybe you should prove to yourself that you are dreaming...')
+    print_dramatic_text('She gives you a grand tour of the place, which oddly enough remsembled a school. Aurora stops in front of a ceiling to floor window.')
+    print_dramatic_text('After some time, she turns to you. "You didn\'t hear this from me, but there is no out to this place. Once you come here, you\'re here for good.')
+    print_dramatic_text('She lets that settle. "Let me show you to your dorm."')
+    print_dramatic_text('After some time, you both reach your new room.')
+    print_dramatic_text('As she is about to leave, you suddenly think of something. Maybe you should assure yourself that you aren\'t dreaming...')
     print_dramatic_text('Do you A: Ask her to punch you to see if you\'re dreaming, or B: Accept your fate.')
     yikes = input('Type A to get punched. Type B to suffer silently.')
     if yikes == 'A':
         print('Aurora hits you right in the stomach.')
         player_one.take_damage(20)
-        print_dramatic_text('"Are you alright? I hope I didn\'t hit you too hard...')
+        print_dramatic_text('"Are you alright? I hope I didn\'t hit you too hard..."')
         if player_one_h >= 10:
             player_one.heal(5)
-        print_dramatic_text('Aurora leaves')
+        print_dramatic_text('Aurora leaves after apologizing three times.')
     elif yikes == 'B':
         print_dramatic_text('You accept your fate and let Aurora go.')
         if player_one_c > 5:
@@ -140,24 +140,59 @@ if __name__ == '__main__':
     else:
         print('You trip as you get out of bed.')
         player_one.take_damage(15)
-    print_dramatic_text('You get ready and leave. You see a crowd of people, so naturally you follow them. They lead you to the dining hall, where you eat breakfast.')
+
+    print_dramatic_text('You get ready and leave. You see a crowd of people, so you follow them. They lead you to the cafeteria, where you eat breakfast.')
     print_dramatic_text('Then, the crowd moves again. You move with them and get led to the training grounds.')
-    print_dramatic_text('You are ushered off into a lonesome corner, and a screen pops up before you.')
+    print_dramatic_text('You are ushered off into a lonesome corner and a screen pops up before you.')
     print_dramatic_text(' \n< Who do you wish to fight? > \n< There are three options: Rise, Fall, and Silent. >')
-    fight = input('Type 0 for Rise, 1 for Fall, and 2 for Silence.')
-    identities = ['Rise', 'Fall', 'Silence']
+    print_dramatic_text('< Fair warning, Silent is the hardest to defeat. You will be at a severe disadvantage.>')
+    fight = input('Type 0 for Rise, 1 for Fall, and 2 for Silent.')
+    identities = ['Rise', 'Fall', 'Silent']
     identity = identities[int(fight)]
-    monster_one = Monster(identity)
-    
+    monster_one = Monster(identity = 'Rise')
+    monster_two = Monster(identity = 'Fall')
+    monster_tres = Monster(identity = 'Silent')
+    if monster_one == 'Silent':
+        print('Looks like you\'ve run out of luck.')
+        player_one.take_damage(90)
+        if player_one_h >= 18:
+            player_one.heal(70)
+        elif player_one_s >= 17:
+            print('You attack with all your might!')
+            monster_one.damage_to(50)
+            print('Nicely done! But it isn\'t enough.')
+        else:
+            last_chance = []
+            rolluno = random.randint(0, 20)
+            last_chance.append(rolluno)
+            rolldos = random.randint(0, 20)
+            last_chance.append(rolldos)
+            destiny = 0
+            i = 0
+            while i < len(last_chance):
+                if(last_chance[i] > destiny):
+                    destiny = last_chance[i]
+                    draw_d20(destiny)
+                    if destiny >= 17:
+                        print('The odds were in your favor!')
+                        monster_one.damage_to(100)
+
+
+
 
     # luck dictates if you live or die in major battles, just a boost
-    # three trial runs
     # Three encounters
-    # roll die to get stats, roll die to determine attack
+    # roll die to determine attack
     # stats determine how you can fight
     # luck based on how much damage you do based on your stats
     # if you have 18-20 in luck you automatically get another dice role to help
     # in the final battle in the finishing blow you get a chance to roll two die, the higher roll gets taken to determine if you win or not
+    print('***************************')
+    print('Name: ' + name)
+    print('Species: ' + species)
+    print('Role: ' + role)
+    print('Strength: ' + strength + '\nMagic: ' + magic + '\nLuck: ' + luck + '\nIntelligence: ' + intelligence + '\nCharm: ' + charm + '\nHealing: ' + healing)
+    print('***************************')
 
     input('Press Enter to roll a d6.')
     roll = random.randint(1, 6)

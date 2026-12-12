@@ -1,6 +1,5 @@
 # step 1: define your class
 import random
-import sys
 
 class Player:
     # step 2: define data members and types
@@ -10,7 +9,7 @@ class Player:
         self.name = name
         self.species = species
         self.role = role
-        self.health = 100
+        self.health = 100.0
         self.is_alive =  True
         # player stats
         self.strength = 0
@@ -31,10 +30,10 @@ class Player:
 
     def take_damage(self, damage: int):
         self.health -= damage
-        if self.health > 0:
+        if self.health > 0.0:
             self.is_alive = True
             print(f'{self.name} the {self.role} took {damage} damage!')
-        elif self.health <= 0:
+        elif self.health <= 0.0:
             self.is_alive = False
             print(f'{self.name} the {self.role} took fatal damage!')
             print('Game Over!')
@@ -49,31 +48,12 @@ class  Monster:
         self.hp = 200.0
         self.alive = True
         self.identity = identity
-        self.bright = 'Rise'
-        self.dim = 'Fall'
-        self.quiet = 'Silent'
 
     def damage_to(self, damage: int):
         self.hp -= damage
         if self.hp <= 0:
             self.alive = False
-            print (f'{self.bright} took fatal damage!')
-            print (f'{self.bright} is defeated!')
+            print (f'{self.identity} took fatal damage!')
+            print (f'{self.identity} is defeated!')
         else:
-            print (f'{self.bright} took {damage} damage!')
-
-        self.hp -= damage
-        if self.hp <= 0:
-            self.alive = False
-            print (f'{self.dim} took fatal damage!')
-            print (f'{self.dim} is defeated!')
-        else:
-            print (f'{self.dim} took {damage} damage!')
-
-        self.hp -= damage
-        if self.hp <= 0:
-            self.alive = False
-            print (f'{self.quiet} took fatal damage!')
-            print (f'{self.quiet} is defeated!')
-        else:
-            print (f'{self.quiet} took {damage} damage!')
+            print (f'{self.identity} took {damage} damage!')
