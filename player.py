@@ -1,5 +1,6 @@
 # step 1: define your class
 import random
+import sys
 
 class Player:
     # step 2: define data members and types
@@ -10,11 +11,7 @@ class Player:
         self.species = species
         self.role = role
         self.health = 100
-        self.edurance  = 30.0
-        if {self.role} == 'Shield':
-            self.endurance == 50.0
         self.is_alive =  True
-
         # player stats
         self.strength = 0
         self.magic = 0
@@ -23,34 +20,60 @@ class Player:
         self.healing = 0
         self.generate_stats()
 
+    # using random.randint to generate a random stat number
     def generate_stats(self):
-        self.strength = random.randint(1, 20)
-        if {self.role} == 'Slayer':
-            self.strength == 20
-        elif {self.role} == 'Archer':
-            self.strength == 19
-        """print('Strength: ' f'{self.strength}')"""
-        self.intelligence = random.randint(1, 20)
+        self.strength = random.randint(5, 20)
+        self.intelligence = random.randint(5, 20)
         self.magic = random.randint(1, 20)
-        if {self.role} == 'Mage':
-            self.magic == 20
         self.luck = random.randint(1, 20)
-        if {self.role} == 'Solbearer':
-            {self.luck} == 20
-        elif {self.species} == 'Human':
-            {self.luck} == 1
         self.charm = random.randint(1, 20)
-        if{self.species} == 'Fox':
-            {self.charm} == 20
         self.healing = random.randint(1, 20)
-        if {self.role} == 'Healer':
-            self.healing == 20
-    # additional 4-sided die roll to add to a stat lower than or equal to 15
 
     def take_damage(self, damage: int):
         self.health -= damage
-        if self.health <= 0:
+        if self.health > 0:
+            self.is_alive = True
+            print(f'{self.name} the {self.role} took {damage} damage!')
+        elif self.health <= 0:
             self.is_alive = False
-            print (f'{self.name} the {self.role} took fatal damage!')
+            print(f'{self.name} the {self.role} took fatal damage!')
+            print('Game Over!')
+
+    def heal(self, amount: int):
+        self.health = self.health + amount
+        number = str(self.health)
+        print('Your health is now: ' + number)
+                
+class  Monster:
+    def __init__(self, identity: str):
+        self.hp = 200.0
+        self.alive = True
+        self.identity = identity
+        self.bright = 'Rise'
+        self.dim = 'Fall'
+        self.quiet = 'Silent'
+
+    def damage_to(self, damage: int):
+        self.hp -= damage
+        if self.hp <= 0:
+            self.alive = False
+            print (f'{self.bright} took fatal damage!')
+            print (f'{self.bright} is defeated!')
         else:
-            print (f'{self.name} the {self.role} took {damage} damage!')
+            print (f'{self.bright} took {damage} damage!')
+
+        self.hp -= damage
+        if self.hp <= 0:
+            self.alive = False
+            print (f'{self.dim} took fatal damage!')
+            print (f'{self.dim} is defeated!')
+        else:
+            print (f'{self.dim} took {damage} damage!')
+
+        self.hp -= damage
+        if self.hp <= 0:
+            self.alive = False
+            print (f'{self.quiet} took fatal damage!')
+            print (f'{self.quiet} is defeated!')
+        else:
+            print (f'{self.quiet} took {damage} damage!')

@@ -2,6 +2,7 @@ import random
 import time
 
 from player import Player
+from player import Monster
 from draw import draw_d20, draw_d6, draw_d4
 
 def print_dramatic_text(text: str, delay=0.07):
@@ -22,14 +23,11 @@ if __name__ == '__main__':
     name = input('Name: ')
     # assign roles to player, randomly assigned
     print_dramatic_text('"' + name +', come forward for your role."')
-    print_dramatic_text('You go to take a step and notice there is no ground beneath your feet, yet, you remain upright and do not fall. You simply float forward.')
     input('Press Enter to accept your fate.')
     roles = ['Healer', 'Mage', 'Slayer', 'Solbearer', 'Shield', 'Archer']
     fate = random.randint(0, 5)
-    if name == 'Axel':
-        role = roles[5]
-    else:
-        role = roles[fate]
+    role = roles[fate]
+
     print_dramatic_text('Fate has spoken, your role is ' + role + '.')
     print_dramatic_text('What are you?')
     species = input('Species: ')
@@ -37,39 +35,121 @@ if __name__ == '__main__':
     print_dramatic_text('So it is decided, ' + name + ' the ' + species + ' your role is ' + role + '.')
     print_dramatic_text('Before you, you see an empty sheet.')
     print_dramatic_text('"' + name + ', let\'s see what you have been blessed with..."')
-
-    input('Press Enter for your strength stat.')
-    roll = random.randint(1, 20)
-    draw_d20(roll)
-    strength = roll
-    if role == 'Slayer':
-        strength == 20
-    elif role == 'Archer':
-        strength == 19
-
-    print('*******************')
-    print(name)
-    print(species)
-    print(role)
-    print('Strength: ')
-    print(strength)
-    # works but if there is a way to print it next to each other do so
+    
     # create a new player!
     player_one = Player(name, role, species)
 
-    """print('Your name is ' + name + ' and your role is ' + role + '.')"""
+    input('Press Enter for your strength stat.')
+    player_one_s = random.randint(5, 20)
+    draw_d20(player_one_s)
+    strength = str(player_one_s)
+
+    input('Press Enter for your intelligence stat.')
+    player_one_in = random.randint(5, 20)
+    draw_d20(player_one_in)
+    intelligence = str(player_one_in)
+
+    input('Press Enter for your magic stat.')
+    player_one_m = random.randint(1, 20)
+    draw_d20(player_one_m)
+    magic = str(player_one_m)
+
+    input('Press Enter for your luck stat.')
+    player_one_l = random.randint(1, 20)
+    draw_d20(player_one_l)
+    luck = str(player_one_l)
+    if player_one_l <= 5:
+        print_dramatic_text('Accept this gift.')
+        add = random.randint(3, 4)
+        draw_d4(add)
+        new = player_one_l + add
+        draw_d20(new)
+        luck = str(new)
+
+    input('Press Enter for your charm stat.')
+    player_one_c = random.randint(1, 20)
+    draw_d20(player_one_c)
+    charm = str(player_one_c)
+
+    input('Press Enter for your healing stat.')
+    player_one_h = random.randint(1, 20)
+    draw_d20(player_one_h)
+    healing = str(player_one_h)
+
+    print('***************************')
+    print('Name: ' + name)
+    print('Species: ' + species)
+    print('Role: ' + role)
+    print('Strength: ' + strength + '\nMagic: ' + magic + '\nLuck: ' + luck + '\nIntelligence: ' + intelligence + '\nCharm: ' + charm + '\nHealing: ' + healing)
+    print('***************************')
+
+    print_dramatic_text('“Go forth and use your blessings wisely."')
+    print_dramatic_text('You find yourself feeling drowsy and falling into a sweet slumber.')
+    print(' ')
+    print('Welcome to USpace!')
+    print('Make sure to keep your stats in mind!')
+    print(' ')
+    print_dramatic_text('You wake up in what seems like a nurse\'s office. Someone around your age stands off to the side, looking out the window.')
+    print('Do you wish to speak to them?')
+    choice = input('Type Yes to interact, No to remain silent, or Neither to do something else.')  
+    if choice == 'Yes':
+        print_dramatic_text('You say: "Hello, who are you? Where am I?"')
+    elif choice == 'No':
+        print_dramatic_text('You remain silent and instead take in your surroundings. The office is empty except for the two of you. There is no nurse in sight.')
+        print_dramatic_text('You look out the same window as the stranger, and you notice that it is eerily dark outside.')
+        player_one_in += 3
+        intelligence = str(player_one_in)
+    elif choice == 'Neither':
+        print_dramatic_text('You roll off the bed and take some damage.')
+        player_one.take_damage(2.5)
+        print_dramatic_text('You get up before the person sees.')
+    else:
+        print('Yes, No, or Neither. Pick one.')
+
+    print_dramatic_text('The person finally turns toward you. She excitedly walks over to you.')
+    print_dramatic_text('"Hello! My name is Aurora, nice to meet you! \nYou must be the newbie! ' + name + ', right? \nYou simply nod. \n"Great!! Welcome aboard!')
+    print_dramatic_text('Let\'s go, I\'ll tour you around!')
+    print_dramatic_text('After a grand tour of the place, which oddly enough remsembled a school, Aurora stops in front of a ceiling to floor window.')
+    print_dramatic_text('After some time, she turns to you. "Now, you didn\'t hear this from me, but there is no out to this place. Once you come here, you\'re here for good.')
+    print_dramatic_text('She let\'s that settle. "Let me show you to your dorm."')
+    print_dramatic_text('You reach your new room.')
+    print_dramatic_text('As she is about to leave, you suddenly think of something. Maybe you should prove to yourself that you are dreaming...')
+    print_dramatic_text('Do you A: Ask her to punch you to see if you\'re dreaming, or B: Accept your fate.')
+    yikes = input('Type A to get punched. Type B to suffer silently.')
+    if yikes == 'A':
+        print('Aurora hits you right in the stomach.')
+        player_one.take_damage(20)
+        print_dramatic_text('"Are you alright? I hope I didn\'t hit you too hard...')
+        if player_one_h >= 10:
+            player_one.heal(5)
+        print_dramatic_text('Aurora leaves')
+    elif yikes == 'B':
+        print_dramatic_text('You accept your fate and let Aurora go.')
+        if player_one_c > 5:
+            player_one_c += 3
+            charm = str(player_one_c)
+    else:
+        print('A or B.')
+
+    print_dramatic_text('The night passes, and day comes. The illusion of it anyway, you figure you\'ll never be able to tell the difference all thanks to the endless darkness out the window.')
+    if player_one_l >= 15:
+        print_dramatic_text('You get out of bed without rolling off or tripping on air.')
+    elif player_one_l >= 8:
+        print('You roll off the bed.')
+        player_one.take_damage(5)
+    else:
+        print('You trip as you get out of bed.')
+        player_one.take_damage(15)
+    print_dramatic_text('You get ready and leave. You see a crowd of people, so naturally you follow them. They lead you to the dining hall, where you eat breakfast.')
+    print_dramatic_text('Then, the crowd moves again. You move with them and get led to the training grounds.')
+    print_dramatic_text('You are ushered off into a lonesome corner, and a screen pops up before you.')
+    print_dramatic_text(' \n< Who do you wish to fight? > \n< There are three options: Rise, Fall, and Silent. >')
+    fight = input('Type 0 for Rise, 1 for Fall, and 2 for Silence.')
+    identities = ['Rise', 'Fall', 'Silence']
+    identity = identities[int(fight)]
+    monster_one = Monster(identity)
     
 
-    """player_one.take_damage(33)
-    player_one.take_damage(66)
-    player_one.take_damage(11)"""
-
-    # space scene, before a sun
-    # the sun is the narrator or something, asks for the player's name
-    # the sun prompts the player to receive their destined role
-    # prints the name and the role
-    # roles are mage, healer, manipulator, ...
-    # stats are health, strength, intellegence, luck, charm
     # luck dictates if you live or die in major battles, just a boost
     # three trial runs
     # Three encounters
@@ -77,7 +157,7 @@ if __name__ == '__main__':
     # stats determine how you can fight
     # luck based on how much damage you do based on your stats
     # if you have 18-20 in luck you automatically get another dice role to help
-    # in the final battle in the finishing blow you get a chance to roll two die, the higher role gets taken to determine if you win or not
+    # in the final battle in the finishing blow you get a chance to roll two die, the higher roll gets taken to determine if you win or not
 
     input('Press Enter to roll a d6.')
     roll = random.randint(1, 6)
