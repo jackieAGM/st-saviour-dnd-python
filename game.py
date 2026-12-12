@@ -146,21 +146,21 @@ if __name__ == '__main__':
     print_dramatic_text('You are ushered off into a lonesome corner and a screen pops up before you.')
     print_dramatic_text(' \n< Who do you wish to fight? > \n< There are three options: Rise, Fall, and Silent. >')
     print_dramatic_text('< Fair warning, Silent is the hardest to defeat. You will be at a severe disadvantage.>')
-    fight = input('Type 0 for Rise, 1 for Fall, and 2 for Silent.')
-    identities = ['Rise', 'Fall', 'Silent']
-    identity = identities[int(fight)]
+    
     monster_one = Monster(identity = 'Rise')
     monster_two = Monster(identity = 'Fall')
     monster_tres = Monster(identity = 'Silent')
-    if monster_one == 'Silent':
-        print('Looks like you\'ve run out of luck.')
-        player_one.take_damage(90)
+    fight = input('Type 0 for Rise, 1 for Fall, and 2 for Silent.')
+   
+    if fight == '2':
+        print_dramatic_text('Looks like you\'ve run out of luck.')
+        player_one.take_damage(80)
         if player_one_h >= 18:
             player_one.heal(70)
         elif player_one_s >= 17:
-            print('You attack with all your might!')
-            monster_one.damage_to(50)
-            print('Nicely done! But it isn\'t enough.')
+            print_dramatic_text('You attack with all your might!')
+            monster_tres.damage_to(80)
+            print_dramatic_text('Nicely done! But it isn\'t enough.')
         else:
             last_chance = []
             rolluno = random.randint(0, 20)
@@ -175,7 +175,23 @@ if __name__ == '__main__':
                     draw_d20(destiny)
                     if destiny >= 17:
                         print('The odds were in your favor!')
-                        monster_one.damage_to(100)
+                        monster_tres.damage_to(100)
+                    elif destiny >= 12:
+                        print_dramatic_text('Almost, almost...')
+                        monster_tres.damage_to(50)
+                    elif player_one_l >= 15:
+                        print_dramatic_text('At least you have luck!')
+                        print('You dodge the attack and let Silent charge into nothing and stumble.')
+                        monster_tres.damage_to(25)
+                        print('As if on cue, a beam of light came from the sky and burned the monster that was yet to get up.')
+                        monster_tres.damage_to(100)
+                    elif player_one_m >= 10:
+                        print('Good thing magic exists!')
+                        monster_tres.damage_to(100)
+                    else:
+                        print_dramatic_text('It seems that things were never meant to go in your favor...')
+                        print_dramatic_text('Before you could even plea for mercy, you were silenced.')
+                        player_one.take_damage(100)
 
 
 
@@ -187,12 +203,17 @@ if __name__ == '__main__':
     # luck based on how much damage you do based on your stats
     # if you have 18-20 in luck you automatically get another dice role to help
     # in the final battle in the finishing blow you get a chance to roll two die, the higher roll gets taken to determine if you win or not
+    
+    print_dramatic_text('Is this truly your destiny?')
+    print_dramatic_text('Until next time,' + name)
+    print('New Stats:')
     print('***************************')
     print('Name: ' + name)
     print('Species: ' + species)
     print('Role: ' + role)
     print('Strength: ' + strength + '\nMagic: ' + magic + '\nLuck: ' + luck + '\nIntelligence: ' + intelligence + '\nCharm: ' + charm + '\nHealing: ' + healing)
     print('***************************')
+
 
     input('Press Enter to roll a d6.')
     roll = random.randint(1, 6)
