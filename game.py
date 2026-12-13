@@ -1,12 +1,12 @@
 import random
 import time
 import sys
-# importing classes from player.py
+# importing classes from player.py, this ensures that the functions work, an example is healing
 from player import Player
 from player import Monster
 from draw import draw_d20, draw_d6, draw_d4
 
-def print_dramatic_text(text: str, delay=0.07):
+def print_dramatic_text(text: str, delay=0.05):
     for char in text:
         print(char, end='', flush=True)
         time.sleep(delay)
@@ -20,6 +20,7 @@ if __name__ == '__main__':
     # any critical success / failure?
     print_dramatic_text('You feel a burning sensation, whatever is before you is burning and blindingly bright. It takes a moment for your vision to adjust, and for the burning to simmer down to a comfortable warmth.')
     print_dramatic_text('Before you is the Sun. A distance voice, warm and welcoming asks, "Weary traveler, who are you?"')
+    # user input is accepted and stored in variable name, this is the name used for the character
     name = input('Name: ')
     print_dramatic_text('"' + name +', come forward for your role."')
     input('Press Enter to accept your fate.')
@@ -28,11 +29,12 @@ if __name__ == '__main__':
     fate = random.randint(0, 5)
     role = roles[fate]
 
-    #collects user input for customization and stores it in the variable
+    # collects user input for customization and stores it in variable species
     print_dramatic_text('"Fate has spoken, your role is ' + role + '."')
     print_dramatic_text('"What are you?"')
     species = input('Species: ')
 
+    # \' allows the text to be printed without the program confusing it for the end of a quote
     print_dramatic_text('"So it is decided, ' + name + ' the ' + species + ' your role is ' + role + '."')
     print_dramatic_text('Before you, you see an empty sheet.')
     print_dramatic_text('"' + name + ', let\'s see the hand you are given..."')
@@ -40,9 +42,10 @@ if __name__ == '__main__':
     # create a new player!
     player_one = Player(name, role, species)
 
-    #generates random stats for the player
+    # generates random stats for the player
     input('Press Enter for your strength stat.')
     player_one_s = random.randint(5, 20)
+    # shows the stat on a 20-sided die
     draw_d20(player_one_s)
     #makes the int a str to make printing easier
     strength = str(player_one_s)
@@ -89,6 +92,7 @@ if __name__ == '__main__':
             healing = str(free)
 
     # prints character sheet
+    # \n moves the text to a new line
     print('***************************')
     print('Name: ' + name)
     print('Species: ' + species)
@@ -103,15 +107,19 @@ if __name__ == '__main__':
     print('In this game, stats will determine how much you get out of random unlucky events.')
     print('Through certain choices, you have a chance to gain some stat points. \nYou will get an updated character sheet if you make it out.')
     print('Things will happen randomly, so make sure to always expect something. \nGood luck!')
-    print('................................................')
+    print('................................................\n ')
     print_dramatic_text('You wake up in what seems like a nurse\'s office. Someone around your age stands off to the side, looking away from you.')
-    print('Do you wish to speak to them?')
+    print('Do you wish to speak to them? \n')
     # hint to players if their stat is high enough
+    # this form is used instead of the variable intelligence because intelligence is a str, player_one_in is an int
     if player_one_in >= 10:
-        print_dramatic_text('***I wouldn\'t choose Neither if I were you...')
+        print_dramatic_text('***I wouldn\'t choose Neither if I were you...\n ')
+    # using input and if statements, when this code is run, the player can make choices
+    # the choices determine what the player is given
     choice = input('Type Yes to interact, No to remain silent, or Neither to do something else.')  
     if choice == 'Yes':
         print_dramatic_text('You say: "Hello, who are you? Where am I?"')
+        # adds 3 points to the Charm stat, this is seen in other options
         player_one_c += 3
         charm = str(player_one_c)
         print_dramatic_text('Your Charm stat is now: ' + charm)
@@ -123,24 +131,27 @@ if __name__ == '__main__':
         print_dramatic_text('Your Intelligence stat is now: ' + intelligence)
     elif choice == 'Neither':
         print_dramatic_text('You roll off the bed and take some damage.')
+        # subtracts the number in () from player health
         player_one.take_damage(2.5)
         print_dramatic_text('You get up before the person sees.')
     else:
         #ends the game if the player doesn't pick one of the options
+        # essentially sys.exit() is present to stop the code from running
         player_one.take_damage(200)
         if player_one.health <= 0:
             print('Game Over!')
             sys.exit()
 
-    print_dramatic_text('The person finally turns toward you. She excitedly walks over to you.')
-    print_dramatic_text('"Hello! My name is Aurora, nice to meet you!" \n"You must be the newbie! ' + name + ', right?" \nYou simply nod. \n"Great!! Welcome aboard!"')
-    print_dramatic_text('"Let\'s go, I\'ll tour you around!"')
-    print_dramatic_text('She gives you a grand tour of the place, which oddly enough remsembled a school. She soon stops in front of a ceiling to floor window.')
-    print_dramatic_text('Turning to you, she says, "You didn\'t hear this from me, but there is no out of this place. Once you come here, you\'re here for good."')
-    print_dramatic_text('She didn\'t give the thought enough time to settle. \n"Let me show you to your dorm."')
-    print_dramatic_text('After some time, you both reach your new room.')
+    print_dramatic_text('The person turns toward you. She excitedly walks over to you.')
+    print_dramatic_text('"Hey! My name is Aurora, nice to meet you!" \n"You must be the newbie! ' + name + ', right?" \nYou simply nod. \n"Great!! Welcome aboard!"')
+    print_dramatic_text('"Let me give you a tour!"')
+    print_dramatic_text('She gives you a grand tour, and the place oddly enough looks like a school. She comes to a stop in front of a ceiling to floor window.')
+    print_dramatic_text('She says, "You didn\'t hear this from me, but there is no leaving this place. Once you\'re here, you\'re here for good."')
+    print_dramatic_text('She didn\'t give the thought time to settle. \n"Let me show you to your dorm."')
+    print_dramatic_text('You walk there in silence.')
     print_dramatic_text('As she is about to leave, you think of something. Maybe you should make sure that you aren\'t dreaming...')
     print_dramatic_text('Do you A: Ask her to punch you to see if you\'re dreaming, or B: Accept your fate.')
+    # more guidance, but this time the intelligence stat has to be higher
     if player_one_in >= 15:
             print_dramatic_text('***Choice A gives you more magic, at a cost.')
     yikes = input('Type A to get punched. Type B to suffer silently.')
@@ -153,6 +164,7 @@ if __name__ == '__main__':
         print_dramatic_text('Your Magic stat is now: ' + magic)
         print_dramatic_text('"Are you alright? I hope I didn\'t hit you too hard..."')
         if player_one_h >= 10:
+            # adds number in () to player health
             player_one.heal(10)
         print_dramatic_text('Aurora leaves after apologizing three times.')
     elif yikes == 'B':
@@ -162,6 +174,7 @@ if __name__ == '__main__':
             player_one_l += 5
             luck = str(player_one_l)
             print_dramatic_text('Your Luck stat is now: ' + luck)
+    #ends the game if the player doesn't pick one of the options
     else:
         player_one.take_damage(200)
         if player_one.health <= 0:
@@ -202,8 +215,9 @@ if __name__ == '__main__':
     fight = input('Type 1 for Rise, 2 for Silent')
     if fight == '1':
         print_dramatic_text('You\'ve got this!')
-        atk = input('Would you like to use your luck, magic, or strength?')
-        if atk == ''
+        print_dramatic_text('A warmth embraces you, and you hear a familiar voice. \n"Have this gift."')
+        monster_one.damage_to(20)
+        print_dramatic_text('"Now it is up to you."')
         if player_one_l <= 12:
             print_dramatic_text('You feel the odds turning in your favor.')
             player_one_l += 5
@@ -220,28 +234,36 @@ if __name__ == '__main__':
             strength = str(player_one_s)
             print('Your Strength is now: ' + strength)
         print_dramatic_text('The monster rises. It charges at you as soon as it sees you.')
-        if player_one_s >= 9:
-            print_dramatic_text('You attack with all your might!')
-            monster_one.damage_to(100)
-            print_dramatic_text('Nicely done!')
-        elif player_one_s >= 15:
-            print_dramatic_text('You attack with all your might!')
-            monster_one.damage_to(120)
-            print_dramatic_text('Wonderful!')
-        elif player_one_l >= 9:
-            print_dramatic_text('At least you have luck!')
-            print('You dodge the as Rise goes to jump on you.')
-            print('Rise takes a pretty bad fall.')
-            monster_one.damage_to(30)
-            print('As if on cue, a beam of light came from the sky and burned the monster before it could get up.')
-            monster_one.damage_to(120)
-        elif player_one_m >= 10:
-            print('Good thing magic exists!')
-            monster_one.damage_to(130)
-        elif player_one_c >= 5:
-            print('You somehow charm the monster enough to stop it from moving...')
-            print('As it stands, you hit it!')
-            monster_one.damage_to(100)
+        atk = input('Would you like to... A: Hit \'em with Strength, B: Use Magic, or C: Use your Charm')
+        if atk == 'A':
+            if player_one_s >= 15:
+                print_dramatic_text('You attack with all your might!')
+                monster_one.damage_to(150)
+                print_dramatic_text('Wonderful!')
+            elif player_one_s >= 9:
+                print_dramatic_text('You attack with all your might!')
+                monster_one.damage_to(130)
+                print_dramatic_text('Awesome!')
+            else:
+                print_dramatic_text('You attack with all your might!')
+                monster_one.damage_to(100)
+                print_dramatic_text('Awesome!')
+        elif atk == 'B':
+            if player_one_m >= 10:
+                print('Good thing magic exists!')
+                monster_one.damage_to(130)
+            else:
+                print('Magic is awesome!')
+                monster_one.damage_to(100)
+        elif atk == 'C':
+            if player_one_c >= 10:
+                print('You somehow charm the monster and make it stop moving...')
+                print('As it stands, you hit it!')
+                monster_one.damage_to(120)
+            else:
+                print('You somehow make the monster pause...')
+                print('As it pauses, you hit it!')
+                monster_one.damage_to(100)
         else:
             print_dramatic_text('Yikes! The monster lands an attack on you!')
             player_one.take_damage(50)
@@ -287,7 +309,9 @@ if __name__ == '__main__':
             print('Role: ' + role)
             print('Strength: ' + strength + '\nMagic: ' + magic + '\nLuck: ' + luck + '\nIntelligence: ' + intelligence + '\nCharm: ' + charm + '\nHealing: ' + healing)
             print('***************************')
-    if player_one.health <= 0:
+    # here just in case the player somehow dies...
+    # sys.exit() ends the game
+    if player_one.health >= 0:
         print('Game Over!')
         sys.exit()
     if monster_one.hp <= 0:
@@ -300,9 +324,10 @@ if __name__ == '__main__':
         print('Role: ' + role)
         print('Strength: ' + strength + '\nMagic: ' + magic + '\nLuck: ' + luck + '\nIntelligence: ' + intelligence + '\nCharm: ' + charm + '\nHealing: ' + healing)
         print('***************************')
-        
+        sys.exit()
+
     elif fight == '2':
-        print_dramatic_text('Good luck. \nYou better hope your stats are high enough to help you...')
+        print_dramatic_text('\nGood luck. \nYou better hope your stats are high enough to help you...\n ')
         player_one.take_damage(80)
         if player_one_h >= 18:
             print_dramatic_text('You heal yourself to ensure your survival.')
@@ -323,9 +348,9 @@ if __name__ == '__main__':
         else:
             # rolls two 20-sided die, the higher of the two gets taken
             last_chance = []
-            rolluno = random.randint(0, 20)
+            rolluno = random.randint(1, 20)
             last_chance.append(rolluno)
-            rolldos = random.randint(0, 20)
+            rolldos = random.randint(1, 20)
             last_chance.append(rolldos)
             here = 0
             i = 0
@@ -352,7 +377,7 @@ if __name__ == '__main__':
         if player_one.health <= 0:
             print('Game Over!')
             sys.exit()
-    # using sys.exit(), the game will end automatically if the player has no health left
+    # the game will end automatically if the player has no health left
     if player_one.health <= 0:
         print('Game Over!')
         sys.exit()
@@ -379,9 +404,9 @@ if __name__ == '__main__':
             monster_tres.damage_to(20)
     else:
         chance = []
-        one = random.randint(0, 20)
+        one = random.randint(1, 20)
         chance.append(one)
-        two = random.randint(0, 20)
+        two = random.randint(1, 20)
         chance.append(two)
         hope = 0
         i = 0
@@ -408,21 +433,53 @@ if __name__ == '__main__':
     elif monster_tres.hp <= 0:
         print('You won!')
         input(' ')
-    input(' ')
+    else:
+        print_dramatic_text('The nightmare isn\'t over.')
 
-    print_dramatic_text('Let\'s leave the rest to fate.')
-        
+    if player_one.health > 0:
+        print_dramatic_text('Let\'s leave the rest to fate.')
+        lastone = []
+        you = random.randint(1, 6)
+        lastone.append(you)
+        andi = random.randint(1, 6)
+        lastone.append(andi)
+        go = 0
+        i = 0
+        while i < len(lastone):
+            if lastone[i] > go:
+                go = lastone[i]
+            else:
+                i += 1
+        input('The roll you need is a 5...\nYou got... (Press Enter)')
+        draw_d6(go)
+        input('Continue. \n(Enter)')
+        if go >= 5:
+            print('Hooray!')
+            print_dramatic_text('The monster is struck down and evaporated by an unknown force.')
+            monster_tres.damage_to(200)
+        else:
+            print_dramatic_text('It has been decided.')
+            player_one.take_damage(200)
+    if player_one.health <= 0:
+        print('Game Over!')
+        sys.exit()
+    elif monster_tres.hp <= 0:
+        print('You won!')
+        input(' ')
+    else:
+        print('How...')
+        print('Nope.')
+        sys.exit()
     
-
     print_dramatic_text('When you finish the battle, the world around you changes.')
-    print_dramatic_text('You find you are once again in space.')
-    
+    print_dramatic_text('You find you are once again in space.\n')
     print_dramatic_text('Is this truly your destiny?')
     print_dramatic_text('Until next time, ' + name)
-    print('*New Stats*:')
+    print('\n*New Stats*:')
     print('***************************')
     print('Name: ' + name)
     print('Species: ' + species)
     print('Role: ' + role)
     print('Strength: ' + strength + '\nMagic: ' + magic + '\nLuck: ' + luck + '\nIntelligence: ' + intelligence + '\nCharm: ' + charm + '\nHealing: ' + healing)
     print('***************************')
+    sys.exit()
