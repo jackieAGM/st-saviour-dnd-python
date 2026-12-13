@@ -267,41 +267,58 @@ if __name__ == '__main__':
         else:
             print_dramatic_text('Yikes! The monster lands an attack on you!')
             player_one.take_damage(50)
-    print_dramatic_text('Rise does not let up.')
-    player_one.take_damage(20)
-    print_dramatic_text('That was pretty weak...')
-    haha = input('Do you... \nA: Make fun of Rise, B: Exert mercy and heal yourself, or C: Attack')
-    if haha == 'A':
-        print_dramatic_text('You laugh at how weak Rise\'s hit was.')
-        monster_one.damage_to(200)
-        print_dramatic_text('You dimmed his light...')
-    elif haha == 'B':
-        print_dramatic_text('You take the moment to look within, you are above making fun of the blunder.')
-        player_one.heal(50)
-        print_dramatic_text('As you do that, the monster tries to attack you again, but fails.')
-        monster_one.damage_to(150)
-        print_dramatic_text('Rise suffered great embarrassment...')
-    elif haha == 'C':
-        print_dramatic_text('No mercy here!')
-        if player_one_s <= 15:
-            print_dramatic_text('You strike back!')
-            monster_one.damage_to(150)
-        elif player_one_m <= 15:
-            print_dramatic_text('You fire back!')
-            monster_one.damage_to(150)
-        elif player_one_c <= 15:
-            print_dramatic_text('You fire back!')
-            monster_one.damage_to(100)
-        else:
-            print_dramatic_text('You give it your all!')
-            monster_one.damage_to(80)
-    else:
-        print_dramatic_text('Secret fourth option! \nYou have a heart to heart with the monster.')
-        if monster_one.hp > 0:
-            print_dramatic_text('The monster agrees to leave you alone.')
+        print_dramatic_text('Rise does not let up.')
+        player_one.take_damage(20)
+        print_dramatic_text('That was pretty weak...')
+        haha = input('Do you... \nA: Make fun of Rise, B: Exert mercy and heal yourself, or C: Attack')
+        if haha == 'A':
+            print_dramatic_text('You laugh at how weak Rise\'s hit was.')
             monster_one.damage_to(200)
-            print_dramatic_text('A true winner who doesn\'t dim people\'s lights.')
-            print_dramatic_text('You Win!! (The Real Ending)')
+            print_dramatic_text('You dimmed his light...')
+        elif haha == 'B':
+            print_dramatic_text('You take the moment to look within, you are above making fun of the blunder.')
+            player_one.heal(50)
+            print_dramatic_text('As you do that, the monster tries to attack you again, but fails.')
+            monster_one.damage_to(150)
+            print_dramatic_text('Rise suffered great embarrassment...')
+        elif haha == 'C':
+            print_dramatic_text('No mercy here!')
+            if player_one_s <= 15:
+                print_dramatic_text('You strike back!')
+                monster_one.damage_to(150)
+            elif player_one_m <= 15:
+                print_dramatic_text('You fire back!')
+                monster_one.damage_to(150)
+            elif player_one_c <= 15:
+                print_dramatic_text('You fire back!')
+                monster_one.damage_to(100)
+            else:
+                print_dramatic_text('You give it your all!')
+                monster_one.damage_to(80)
+        else:
+            print_dramatic_text('Secret fourth option! \nYou have a heart to heart with the monster.')
+            if monster_one.hp > 0:
+                print_dramatic_text('The monster agrees to leave you alone.')
+                monster_one.damage_to(200)
+                print_dramatic_text('A true winner who doesn\'t dim people\'s lights.')
+                print_dramatic_text('You Win!! (The Real Ending)')
+                print('*Final Stats*:')
+                print('***************************')
+                print('Name: ' + name)
+                print('Species: ' + species)
+                print('Role: ' + role)
+                print('Strength: ' + strength + '\nMagic: ' + magic + '\nLuck: ' + luck + '\nIntelligence: ' + intelligence + '\nCharm: ' + charm + '\nHealing: ' + healing)
+                print('***************************')
+        # here just in case the player somehow dies...
+        # sys.exit() ends the game
+        if player_one.health >= 0:
+            print('Game Over!')
+            sys.exit()
+        # ends the game if the monster dies
+        # prints the stats after the game
+        if monster_one.hp <= 0:
+            print('You won!')
+            input(' ')
             print('*Final Stats*:')
             print('***************************')
             print('Name: ' + name)
@@ -309,23 +326,7 @@ if __name__ == '__main__':
             print('Role: ' + role)
             print('Strength: ' + strength + '\nMagic: ' + magic + '\nLuck: ' + luck + '\nIntelligence: ' + intelligence + '\nCharm: ' + charm + '\nHealing: ' + healing)
             print('***************************')
-    # here just in case the player somehow dies...
-    # sys.exit() ends the game
-    if player_one.health >= 0:
-        print('Game Over!')
-        sys.exit()
-    if monster_one.hp <= 0:
-        print('You won!')
-        input(' ')
-        print('*Final Stats*:')
-        print('***************************')
-        print('Name: ' + name)
-        print('Species: ' + species)
-        print('Role: ' + role)
-        print('Strength: ' + strength + '\nMagic: ' + magic + '\nLuck: ' + luck + '\nIntelligence: ' + intelligence + '\nCharm: ' + charm + '\nHealing: ' + healing)
-        print('***************************')
-        sys.exit()
-
+            sys.exit()
     elif fight == '2':
         print_dramatic_text('\nGood luck. \nYou better hope your stats are high enough to help you...\n ')
         player_one.take_damage(80)
@@ -435,21 +436,20 @@ if __name__ == '__main__':
         input(' ')
     else:
         print_dramatic_text('The nightmare isn\'t over.')
-
-    if player_one.health > 0:
-        print_dramatic_text('Let\'s leave the rest to fate.')
-        lastone = []
-        you = random.randint(1, 6)
-        lastone.append(you)
-        andi = random.randint(1, 6)
-        lastone.append(andi)
-        go = 0
-        i = 0
-        while i < len(lastone):
-            if lastone[i] > go:
-                go = lastone[i]
-            else:
-                i += 1
+        if player_one.health > 0:
+            print_dramatic_text('Let\'s leave the rest to fate.')
+            lastone = []
+            you = random.randint(1, 6)
+            lastone.append(you)
+            andi = random.randint(1, 6)
+            lastone.append(andi)
+            go = 0
+            i = 0
+            while i < len(lastone):
+                if lastone[i] > go:
+                    go = lastone[i]
+                else:
+                    i += 1
         input('The roll you need is a 5...\nYou got... (Press Enter)')
         draw_d6(go)
         input('Continue. \n(Enter)')
