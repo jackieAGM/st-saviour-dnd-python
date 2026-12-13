@@ -65,3 +65,4 @@ class  Monster:
             print (f'{self.identity} is defeated!')
         else:
             print (f'{self.identity} took {damage} damage!')
+            
