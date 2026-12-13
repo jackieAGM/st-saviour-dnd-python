@@ -330,6 +330,7 @@ if __name__ == '__main__':
     elif fight == '2':
         print_dramatic_text('\nGood luck. \nYou better hope your stats are high enough to help you...\n ')
         player_one.take_damage(80)
+        input('Press "Enter" to see if your stats/fate help you...')
         if player_one_h >= 18:
             print_dramatic_text('You heal yourself to ensure your survival.')
             player_one.heal(70)
